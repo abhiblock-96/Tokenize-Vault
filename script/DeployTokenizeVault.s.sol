@@ -3,16 +3,16 @@ pragma solidity ^0.8.4;
 
 import {Script} from "forge-std/Script.sol";
 import {TokenizeVault} from "src/TokenizeVault.sol";
-import {MockAsset} from "test/mock/MockAsset.sol";
+import {StableToken} from "src/StableToken.sol";
 
-contract DeployTokenizeVault is Script{
+contract DeployTokenizeVault is Script {
     TokenizeVault private vault;
-    MockAsset private usdt;
+    StableToken private stbk;
 
-    function run()public returns(TokenizeVault){
+    function run() public returns (TokenizeVault) {
         vm.startBroadcast();
-        usdt = new MockAsset();
-        vault = new TokenizeVault(address(usdt));
+        stbk = new StableToken();
+        vault = new TokenizeVault(address(stbk));
         vm.stopBroadcast();
         return vault;
     }
