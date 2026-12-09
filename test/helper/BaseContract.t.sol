@@ -58,10 +58,11 @@ contract BaseContract is Test {
     /**
      * @notice Approves the vault to spend usdt on behalf of an account.
      * @param account Address that grants the token allowance to the vault.
+     * @param amount Amount of token for allowance.
      */
-    function _approve(address account) internal {
+    function _approve(address account, uint256 amount) internal {
         vm.prank(account);
-        usdt.approve(address(tokenVault), 2000);
+        usdt.approve(address(tokenVault), amount);
     }
 
     /**
@@ -70,7 +71,7 @@ contract BaseContract is Test {
      * @param assets Amount of underlying assets to deposit.
      */
     function _deposit(address account, uint256 assets) internal {
-        _approve(account);
+        _approve(account, assets);
 
         vm.prank(account);
         tokenVault.deposit(assets, account);
@@ -81,7 +82,7 @@ contract BaseContract is Test {
      * @param shares Number of vault shares to mint.
      */
     function _mint(uint256 shares) internal {
-        _approve(user1);
+        _approve(user1, 2e3);
 
         vm.prank(user1);
         tokenVault.mint(shares, user1);

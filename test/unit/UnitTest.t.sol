@@ -192,7 +192,7 @@ contract UnitTest is BaseContract {
      *         event with the correct caller, receiver, assets, and shares.
      */
     function test_deposit_EmitsDepositEvent() external {
-        _approve(user1);
+        _approve(user1, 2e3);
 
         vm.expectEmit(true, true, false, true);
         emit IERC4626.Deposit(user1, address(tokenVault), depositAmt, tokenVault.previewDeposit(depositAmt));
@@ -242,7 +242,7 @@ contract UnitTest is BaseContract {
      *      vault calculates the required asset amount.
      */
     function test_mint_EmitsDepositEvent() external {
-        _approve(user1);
+        _approve(user1, 2e3);
 
         vm.expectEmit(true, true, false, true);
         emit IERC4626.Deposit(user1, address(tokenVault), tokenVault.previewMint(mintAmt), mintAmt);
