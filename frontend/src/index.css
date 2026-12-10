@@ -1,0 +1,111 @@
+@import "tailwindcss";
+
+@theme {
+  --color-bg: #F7F5F0;
+  --color-surface: #EAE5DC;
+  --color-surface-elevated: #FFFDF9;
+  --color-primary: #252525;
+  --color-accent: #B66A45;
+  --color-secondary-accent: #D9B99B;
+  --font-display: "Space Grotesk", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+:root {
+  --vault-bg: #F7F5F0;
+  --vault-surface: #EAE5DC;
+  --vault-primary: #252525;
+  --vault-accent: #B66A45;
+  --vault-secondary: #D9B99B;
+  color-scheme: light;
+}
+
+html {
+  scroll-behavior: smooth;
+  background-color: var(--vault-bg);
+  color: var(--vault-primary);
+  font-family: var(--font-sans);
+}
+
+body {
+  background-color: var(--vault-bg);
+  color: var(--vault-primary);
+  overflow-x: hidden;
+}
+
+.font-display {
+  font-family: var(--font-display);
+}
+
+.font-mono-num {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Architectural warm grid backdrop */
+.vault-grid-bg {
+  background-image:
+    linear-gradient(to right, rgba(37, 37, 37, 0.045) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(37, 37, 37, 0.045) 1px, transparent 1px);
+  background-size: 48px 48px;
+}
+
+.vault-card {
+  background: linear-gradient(165deg, rgba(255, 253, 249, 0.92) 0%, rgba(234, 229, 220, 0.88) 100%);
+  border: 1px solid rgba(37, 37, 37, 0.11);
+  box-shadow:
+    0 20px 48px -26px rgba(37, 37, 37, 0.18),
+    inset 0 1px 0 rgba(255, 255, 255, 0.75);
+  backdrop-filter: blur(16px);
+}
+
+.primary-glow-btn {
+  background: linear-gradient(135deg, #252525 0%, #373330 60%, #252525 100%);
+  color: #F7F5F0;
+  box-shadow:
+    0 12px 28px -10px rgba(37, 37, 37, 0.42),
+    inset 0 1px 0 rgba(217, 185, 155, 0.24);
+}
+
+.primary-glow-btn:hover:not(:disabled) {
+  background: linear-gradient(135deg, #252525 0%, #B66A45 145%);
+  box-shadow:
+    0 16px 34px -8px rgba(182, 106, 69, 0.38),
+    inset 0 1px 0 rgba(247, 245, 240, 0.28);
+}
+
+.primary-glow-btn:disabled {
+  opacity: 0.42;
+  cursor: not-allowed;
+  box-shadow: none;
+}
+
+/* Custom sleek scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #F7F5F0;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #D9B99B;
+  border-radius: 999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #B66A45;
+}
+
+/* Remove number input spinners */
+input[type="number"]::-webkit-inner-spin-button,
+input[type="number"]::-webkit-outer-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+input[type="number"] {
+  -moz-appearance: textfield;
+}
